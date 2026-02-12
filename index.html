@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitFlip - CS Flashcards</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="icon" type="image/png" href="assets/icons/logo.png">
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/home.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="assets/icons/logo.png" alt="BitFlip Logo" class="logo-icon">
+                <div class="logo-text-container">
+                    <h1 class="logo-text">BitFlip</h1>
+                    <p class="logo-tagline">Flip your way to CS mastery</p>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item active" data-tooltip="Home">
+                <span class="nav-icon"><img src="assets/icons/home.png" alt="Home" class="nav-icon-img"></span>
+                <span class="nav-text">Home</span>
+            </a>
+            <a href="study.html" class="nav-item" data-tooltip="Study">
+                <span class="nav-icon"><img src="assets/icons/study.png" alt="Study" class="nav-icon-img"></span>
+                <span class="nav-text">Study</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="darkModeToggle" class="theme-toggle" aria-label="Toggle dark mode" data-tooltip="Toggle Theme">
+                <span class="theme-icon"><img src="assets/icons/dark-mode.png" alt="Theme toggle" class="theme-icon-img"></span>
+                <span class="theme-text">Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <section class="dashboard-hero">
+            <div class="hero-content">
+                <div class="hero-header">
+                    <div class="streak-badge" id="streakBadge">
+                        <span class="streak-flame">🔥</span>
+                        <span class="streak-count" id="streakCount">0</span>
+                        <span class="streak-label">day streak</span>
+                    </div>
+                    <h1 class="hero-greeting" id="heroGreeting">Welcome, James</h1>
+                </div>
+                <button class="btn-start-study" id="btnStartStudy">
+                    <span class="btn-icon">▶</span>
+                    <span id="startStudyText">Start Studying</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-icon">📋</span>
+                <div class="stat-content">
+                    <span class="stat-label">Daily Goal</span>
+                    <span class="stat-value" id="statGoal">0/30</span>
+                </div>
+                <div class="stat-progress-bar">
+                    <div class="stat-progress-fill" id="goalProgress"></div>
+                </div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-icon">⭐</span>
+                <div class="stat-content">
+                    <span class="stat-label">Mastered</span>
+                    <span class="stat-value" id="statMastered">0</span>
+                </div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-icon">📊</span>
+                <div class="stat-content">
+                    <span class="stat-label">Success Rate</span>
+                    <span class="stat-value" id="statSuccess">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="decks-section">
+            <div class="section-header">
+                <h2 class="section-title">My Decks</h2>
+                <div class="section-actions">
+                    <button class="btn-primary btn-sm" id="btnNewDeck">+ New Deck</button>
+                </div>
+            </div>
+            <div class="deck-grid" id="deckGrid">
+                <div class="deck-card deck-card-new" id="deckCardNew">
+                    <span class="deck-card-icon-large">+</span>
+                    <p class="deck-card-new-text">Create New Deck</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay hidden" id="editDeckModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="editModalTitle">Edit Deck</h3>
+                <button class="modal-close" id="editModalClose" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label class="modal-label" for="editDeckName">Deck Name</label>
+                <input type="text" id="editDeckName" class="modal-input" placeholder="Enter deck name">
+                <label class="modal-label" for="editDeckIcon">Icon (emoji)</label>
+                <input type="text" id="editDeckIcon" class="modal-input" placeholder="📚" maxlength="4">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="editModalCancel">Cancel</button>
+                <button class="btn-primary" id="editModalSave">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="deleteModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3 class="modal-title">Delete Deck</h3>
+                <button class="modal-close" id="deleteModalClose" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="delete-warning">Are you sure you want to delete <strong id="deleteDeckName"></strong>? All cards will be permanently removed.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="deleteCancel">Cancel</button>
+                <button class="btn-danger" id="deleteConfirm">Delete</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

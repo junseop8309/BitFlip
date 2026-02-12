@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitFlip - Study</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/study.css">
+    <link rel="icon" type="image/png" href="assets/icons/logo.png">
+
+    <script src="js/storage.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/study.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="assets/icons/logo.png" alt="BitFlip Logo" class="logo-icon">
+                <div class="logo-text-container">
+                    <h1 class="logo-text">BitFlip</h1>
+                    <p class="logo-tagline">Flip your way to CS mastery</p>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item" data-tooltip="Home">
+                <span class="nav-icon"><img src="assets/icons/home.png" alt="Home" class="nav-icon-img"></span>
+                <span class="nav-text">Home</span>
+            </a>
+            <a href="study.html" class="nav-item active" data-tooltip="Study">
+                <span class="nav-icon"><img src="assets/icons/study.png" alt="Study" class="nav-icon-img"></span>
+                <span class="nav-text">Study</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="darkModeToggle" class="theme-toggle" aria-label="Toggle dark mode" data-tooltip="Toggle Theme">
+                <span class="theme-icon"><img src="assets/icons/dark-mode.png" alt="Theme toggle" class="theme-icon-img"></span>
+                <span class="theme-text">Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="study-header">
+            <div class="study-header-left">
+                <button id="btnBackHome" class="btn-back">← Back</button>
+                <div class="study-deck-info">
+                    <h2 id="studyDeckName" class="study-deck-name">Loading...</h2>
+                    <p id="studyDeckProgress" class="study-deck-progress">Card 1 of 10</p>
+                </div>
+            </div>
+            <div class="study-header-right">
+                <button id="btnShuffle" class="btn-shuffle">🔀 Shuffle</button>
+                <button id="btnRestart" class="btn-restart">↻ Restart</button>
+            </div>
+        </div>
+
+        <div class="study-progress-bar">
+            <div id="studyProgressFill" class="study-progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="flashcard-container">
+            <div id="flashcard" class="flashcard">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <div class="flashcard-header">
+                            <span id="cardDifficulty" class="flashcard-difficulty easy">Easy</span>
+                            <span id="cardNumber" class="flashcard-number">1/10</span>
+                        </div>
+                        <div class="flashcard-content">
+                            <p id="cardFront" class="flashcard-text">Loading question...</p>
+                        </div>
+                        <div class="flashcard-footer">
+                            <p class="flashcard-hint">Click card to reveal answer</p>
+                        </div>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="flashcard-header">
+                            <span id="cardDifficultyBack" class="flashcard-difficulty easy">Easy</span>
+                            <span id="cardNumberBack" class="flashcard-number">1/10</span>
+                        </div>
+                        <div class="flashcard-content">
+                            <p id="cardBack" class="flashcard-text">Loading answer...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="answerButtons" class="answer-buttons">
+                <button id="btnSkip" class="btn-answer btn-skip">
+                    <span class="answer-icon">⏭</span> Skip
+                </button>
+                <button id="btnIncorrect" class="btn-answer btn-incorrect">
+                    <span class="answer-icon">✗</span> Incorrect
+                </button>
+                <button id="btnCorrect" class="btn-answer btn-correct">
+                    <span class="answer-icon">✓</span> Correct
+                </button>
+            </div>
+        </div>
+
+        <div class="study-stats">
+            <div class="stat-box">
+                <span class="stat-icon">📝</span>
+                <div class="stat-info">
+                    <span class="stat-label">Studied</span>
+                    <span id="statStudied" class="stat-value">0</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <span class="stat-icon">✅</span>
+                <div class="stat-info">
+                    <span class="stat-label">Correct</span>
+                    <span id="statCorrect" class="stat-value">0</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <span class="stat-icon">❌</span>
+                <div class="stat-info">
+                    <span class="stat-label">Incorrect</span>
+                    <span id="statIncorrect" class="stat-value">0</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <span class="stat-icon">🎯</span>
+                <div class="stat-info">
+                    <span class="stat-label">Accuracy</span>
+                    <span id="statAccuracy" class="stat-value">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="completionScreen" class="completion-screen hidden" style="display: none;">
+            <div class="completion-content">
+                <div class="completion-icon">🎉</div>
+                <h2 class="completion-title">Session Complete!</h2>
+                <p class="completion-message">Great work! Here's how you did:</p>
+                <div class="completion-stats">
+                    <div class="completion-stat">
+                        <span id="completionCorrect" class="completion-stat-value">0</span>
+                        <span class="completion-stat-label">Correct</span>
+                    </div>
+                    <div class="completion-stat">
+                        <span id="completionIncorrect" class="completion-stat-value">0</span>
+                        <span class="completion-stat-label">Incorrect</span>
+                    </div>
+                    <div class="completion-stat">
+                        <span id="completionAccuracy" class="completion-stat-value">0%</span>
+                        <span class="completion-stat-label">Accuracy</span>
+                    </div>
+                </div>
+                <div class="completion-actions">
+                    <button id="btnStudyAgain" class="btn-completion btn-primary">Study Again</button>
+                    <button id="btnBackToHome" class="btn-completion btn-secondary">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
